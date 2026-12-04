@@ -119,10 +119,31 @@ snapshot_path() {
   snapshot "$1"
 }
 
+# A symlink is restored by rollback, but Omarchy's own commands would write
+# through it and change the file or directory it points at. Replace the link
+# with a copy of its current contents first, so only the copy is modified.
+detach_symlink() {
+  local rel="$1"
+  local path="$HOME_DIR/$rel"
+  local target
+
+  [[ -L "$path" ]] || return 0
+  target="$(readlink -f -- "$path" 2>/dev/null || true)"
+  rm -f -- "$path"
+
+  if [[ -n "$target" && -d "$target" ]]; then
+    mkdir -p -- "$path"
+    cp -a -- "$target/." "$path/"
+  elif [[ -n "$target" && -f "$target" ]]; then
+    cp -a -- "$target" "$path"
+  fi
+}
+
 # Snapshot the appearance state first, so directories it creates are recorded
 # before any shared file is applied.
 for rel in "${APPEARANCE_PATHS[@]}"; do
   snapshot_path "$rel"
+  detach_symlink "$rel"
 done
 
 # --- Apply files -----------------------------------------------------------
