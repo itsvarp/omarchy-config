@@ -144,6 +144,13 @@ while IFS= read -r rel; do
 
   snapshot_path "$rel"
 
+  # Write a fresh file or directory instead of following a pre-existing
+  # symlink. This keeps the link's target untouched; rollback restores the
+  # link itself from the snapshot.
+  if [[ -L "$target" ]]; then
+    rm -f -- "$target"
+  fi
+
   if [[ -d "$src" ]]; then
     mkdir -p "$target"
     rsync -a "$src/" "$target/"
