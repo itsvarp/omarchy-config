@@ -78,8 +78,8 @@ package manager, and never enables a service.
 - SSH/GPG keys, keyrings, tokens, and passwords
 - GitHub CLI auth and OpenCode service credentials
 - Superwhisper device IDs and cloud usage
-- Machine-specific monitor layout and Solaar device settings
-- Web app shortcuts, custom icons, and project services such as Weond/Podman
+- Machine-specific monitor layout and device manager settings
+- Web app shortcuts, custom icons, and local project services
 - Personal git identity and default-app choices
 - Location widgets, hardware model strings, and local script paths
 - Personal dock pins and web app launchers
@@ -87,7 +87,7 @@ package manager, and never enables a service.
 The public copy is sanitized before every commit. Personal paths, email
 addresses, device identifiers, location data, project-specific scripts, and
 hardware strings are removed or replaced. The dock is reset to Omarchy's
-default applications, and the autostart file no longer launches Solaar.
+default applications, and the autostart file is cut back to Omarchy defaults.
 
 ## Updating the configuration
 
