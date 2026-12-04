@@ -1,0 +1,17 @@
+[Groups/0]
+# Group Name
+Name=Default
+# Layout
+Default Layout=tr
+# Default Input Method
+DefaultIM=keyboard-tr
+
+[Groups/0/Items/0]
+# Name
+Name=keyboard-tr
+# Layout
+# Layout=
+
+[GroupOrder]
+0=Default
+
