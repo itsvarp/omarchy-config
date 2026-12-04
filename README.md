@@ -84,7 +84,7 @@ package manager, and never enables a service.
 - Location widgets, hardware model strings, and local script paths
 - Personal dock pins and web app launchers
 
-The public copy is sanitized before every commit. Personal paths, email
+The public copy is sanitized before every backup commit. Personal paths, email
 addresses, device identifiers, location data, project-specific scripts, and
 hardware strings are removed or replaced. The dock is reset to Omarchy's
 default applications, and the autostart file is cut back to Omarchy defaults.
